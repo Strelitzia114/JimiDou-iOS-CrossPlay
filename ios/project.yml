@@ -12,7 +12,6 @@ targets:
     deploymentTarget: "14.0"
     sources:
       - path: JimiDou/Sources
-    resources:
       - path: JimiDou/Resources
     settings:
       base:
