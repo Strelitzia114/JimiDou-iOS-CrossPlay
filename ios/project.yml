@@ -1,0 +1,27 @@
+name: JimiDou
+options:
+  bundleIdPrefix: studio.laowu
+  deploymentTarget:
+    iOS: "14.0"
+  createIntermediateGroups: true
+
+targets:
+  JimiDou:
+    type: application
+    platform: iOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: JimiDou/Sources
+    resources:
+      - path: JimiDou/Resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: studio.laowu.standoff
+        PRODUCT_NAME: JimiDou
+        MARKETING_VERSION: "3.0.0"
+        CURRENT_PROJECT_VERSION: "17"
+        INFOPLIST_FILE: JimiDou/Info.plist
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SUPPORTS_MACCATALYST: "NO"
+        ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: "NO"
