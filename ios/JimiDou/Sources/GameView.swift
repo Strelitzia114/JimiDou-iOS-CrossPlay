@@ -558,7 +558,7 @@ final class GameView: UIView, LanMatchManagerListener, CatAiActions {
                 vibrate(heavy: true)
                 shocks.append(CatRenderer.Shockwave(x: hx, y: hy, maxRadius: u * 2.1, color: HudRenderer.colCyan))
                 spawnSparks(x: hx, y: hy, count: 10, color: HudRenderer.colCyan, u: u)
-                def.codeEnergy = min(def.maxCodeEnergy, def.codeEnergy + 18)
+                def.codeEnergy = min(def.maxCodeEnergy, def.codeEnergy + 9)
                 let sgn: Float = knockVx >= 0 ? 1 : -1
                 atk.takeHit(dmg: 14, knockVx: -sgn * 0.78, knockVz: 0.48, heavy: true)
                 spawnBubble(x: hx, y: hy - u * 0.9, text: "精准弹反", bg: HudRenderer.colCyan, fg: 0xFF0E1720, scale: 1.02)
@@ -587,7 +587,7 @@ final class GameView: UIView, LanMatchManagerListener, CatAiActions {
             triggerShake(duration: 0.32, intensity: u * 0.20)
             spawnBubble(x: hx, y: hy - u * 1.2, text: "护崽狂暴 · 霸体觉醒！", bg: HudRenderer.colVermilion, fg: HudRenderer.colParchment, scale: 1.08)
         }
-        atk.codeEnergy = min(atk.maxCodeEnergy, atk.codeEnergy + (heavy ? 8 : 4))
+        atk.codeEnergy = min(atk.maxCodeEnergy, atk.codeEnergy + (heavy ? 4 : 2))
 
         if isP1Attacker {
             p1Combo += 1
@@ -735,7 +735,7 @@ final class GameView: UIView, LanMatchManagerListener, CatAiActions {
         }
         let instantHeal = 22 * caster.healMult
         caster.aura = min(caster.maxAura, caster.aura + instantHeal)
-        caster.codeEnergy = min(caster.maxCodeEnergy, caster.codeEnergy + 8)
+        caster.codeEnergy = min(caster.maxCodeEnergy, caster.codeEnergy + 4)
         spawnHealVisual(caster: caster, healAmt: Int(round(instantHeal)), w: w, h: h, u: u)
         broadcastEvent("HEAL:\(isP1 ? 1 : 2)")
     }

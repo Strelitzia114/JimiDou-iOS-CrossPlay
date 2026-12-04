@@ -270,7 +270,7 @@ final class CatFighter {
         let power = max(0.2, min(1.0, chargeRatio))
         state = .laowuShout; stateTimer = 0; chargeRatio = 0
         vx = (facingRight ? -1 : 1) * (0.14 + 0.16 * power)
-        codeEnergy = min(maxCodeEnergy, codeEnergy + 4 + 7 * power)
+        codeEnergy = min(maxCodeEnergy, codeEnergy + 2 + 3.5 * power)
         return power
     }
 
@@ -287,7 +287,7 @@ final class CatFighter {
         vy = 0
         if isGrounded { vx = dir * 0.70; vz = 0.78; z = 0.02 }
         else { vx = dir * 0.62; vz = -1.35 }
-        codeEnergy = min(maxCodeEnergy, codeEnergy + 5)
+        codeEnergy = min(maxCodeEnergy, codeEnergy + 2.5)
         return true
     }
 
