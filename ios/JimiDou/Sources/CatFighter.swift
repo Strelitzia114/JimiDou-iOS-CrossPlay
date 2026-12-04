@@ -157,7 +157,7 @@ final class CatFighter {
         airJumpsLeft = 1
         state = .idle; stateTimer = 0
         hitDealtThisState = false; comboStep = 0
-        aura = maxAura; codeEnergy = 20
+        aura = maxAura; codeEnergy = 10
         chargeRatio = 0; earFlatten = 0.16; backArch = 0; jawOpen = 0
         squashY = 1; tiltDeg = 0; rollDeg = 0; hitFlash = 0
         invulnTimer = 0; superArmorTimer = 0; critBuffTimer = 0
@@ -270,7 +270,7 @@ final class CatFighter {
         let power = max(0.2, min(1.0, chargeRatio))
         state = .laowuShout; stateTimer = 0; chargeRatio = 0
         vx = (facingRight ? -1 : 1) * (0.14 + 0.16 * power)
-        codeEnergy = min(maxCodeEnergy, codeEnergy + 8 + 14 * power)
+        codeEnergy = min(maxCodeEnergy, codeEnergy + 4 + 7 * power)
         return power
     }
 
@@ -287,7 +287,7 @@ final class CatFighter {
         vy = 0
         if isGrounded { vx = dir * 0.70; vz = 0.78; z = 0.02 }
         else { vx = dir * 0.62; vz = -1.35 }
-        codeEnergy = min(maxCodeEnergy, codeEnergy + 10)
+        codeEnergy = min(maxCodeEnergy, codeEnergy + 5)
         return true
     }
 
@@ -299,7 +299,7 @@ final class CatFighter {
             if codeEnergy < 35 { return 0 }
             codeEnergy -= 35
             state = .hissGuard; stateTimer = 0; rollDeg = 0
-            justGuardWindow = true; invulnTimer = 0.34; hissCooldown = 1.15
+            justGuardWindow = true; invulnTimer = 1.50; hissCooldown = 1.15
             vx = (facingRight ? -1 : 1) * 0.55; vy = 0
             return 2
         }
